@@ -55,10 +55,10 @@ export const Picture = ({ word, alt = "" }: { word: Pick<Word, "id">; alt?: stri
   <span className="picture"><img src={`/images/${word.id}.jpg`} alt={alt} loading="lazy" /></span>
 );
 
-const canSpeak = "speechSynthesis" in window;
-export function speak(word: Word) {
+export const canSpeak = "speechSynthesis" in window;
+export function speak(word: Word | string) {
   if (!canSpeak) return;
-  const utterance = new SpeechSynthesisUtterance(withArticle(word));
+  const utterance = new SpeechSynthesisUtterance(typeof word === "string" ? word : withArticle(word));
   utterance.lang = "de-DE";
   utterance.rate = 0.9;
   const voice = speechSynthesis.getVoices().find((v) => v.lang.startsWith("de"));

@@ -39,13 +39,14 @@ export function distractors(word: Word): Word[] {
 }
 
 const solutionFor = (mode: QuizMode, w: Word) =>
-  mode === "german" ? w.english : mode === "article" ? (w.article === "plural" ? "die" : w.article) : withArticle(w);
+  mode === "german" || mode === "listening" ? w.english : mode === "article" ? (w.article === "plural" ? "die" : w.article) : withArticle(w);
 
 export function buildQuestion(mode: QuizMode, word: Word, position: number): QuizQuestion {
   switch (mode) {
     case "picture":
       return { position, wordId: word.id, prompt: "", options: shuffle([word, ...distractors(word)]).map(withArticle) };
     case "german":
+    case "listening":
       return { position, wordId: null, prompt: withArticle(word), options: shuffle([word, ...distractors(word)]).map((w) => w.english) };
     case "article":
       return { position, wordId: word.id, prompt: word.german, options: ["der", "die", "das"] };

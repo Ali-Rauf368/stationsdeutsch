@@ -1,12 +1,10 @@
-import type { Rating } from "./types.ts";
+import type { CardState, Rating } from "./types.ts";
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
 const MAX_INTERVAL = 365;
 /** A word counts as mastered once it is only shown every three weeks or less often. */
 export const MASTERED_DAYS = 21;
-
-export interface CardState { ease: number; intervalDays: number; reps: number; lapses: number; dueAt: number }
 
 export const NEW_CARD: CardState = { ease: 2.5, intervalDays: 0, reps: 0, lapses: 0, dueAt: 0 };
 

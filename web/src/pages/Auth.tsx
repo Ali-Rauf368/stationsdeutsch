@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import type { User } from "../../../shared/types.ts";
-import { api, ApiError, queryClient } from "../api.ts";
+import { api, ApiError, clearSaved, queryClient, save } from "../api.ts";
 import { Picture, usePageTitle } from "../ui.tsx";
 
 const SAMPLES = [
@@ -16,6 +16,8 @@ export function Auth() {
   const submit = useMutation({
     mutationFn: (body: object) => api<User>(joining ? "/auth/register" : "/auth/login", "POST", body),
     onSuccess: (user) => {
+      clearSaved();
+      save("/me", user);
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" && q.queryKey[0] !== "vocabulary" });
       queryClient.setQueryData(["me"], user);
     },

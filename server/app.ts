@@ -8,6 +8,7 @@ import fastifyStatic from "@fastify/static";
 import Fastify, { type FastifyError } from "fastify";
 import { ZodError } from "zod";
 import { createAuth } from "./auth.ts";
+import { classRoutes } from "./classes.ts";
 import { HttpError } from "./errors.ts";
 import { quizRoutes } from "./quiz.ts";
 import { studyRoutes } from "./study.ts";
@@ -18,8 +19,10 @@ export interface AppOptions {
   cookieSecure: boolean;
   trustProxy?: boolean;
   logger?: boolean;
-  /** Sign-in and password attempts per minute and address. */
+  /** Attempts per minute to sign in to one account, or to confirm a password. */
   loginLimit?: number;
+  /** Sign-ups, and tries at a class code, per minute and address. A whole class may share one address. */
+  signupLimit?: number;
   /** Lowered in tests only. */
   passwordCost?: number;
   clock?: () => number;
@@ -27,7 +30,7 @@ export interface AppOptions {
 }
 
 export async function buildApp(options: AppOptions) {
-  const { db, clock = Date.now, webRoot = join(import.meta.dirname, "../dist") } = options;
+  const { db, signupLimit = 60, clock = Date.now, webRoot = join(import.meta.dirname, "../dist") } = options;
   const app = Fastify({ logger: options.logger ?? false, trustProxy: options.trustProxy ?? false, bodyLimit: 16 * 1024 });
   // JSON only: a cross-site form can't send it.
   app.removeContentTypeParser("text/plain");
@@ -47,7 +50,7 @@ export async function buildApp(options: AppOptions) {
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", "data:"], fontSrc: ["'self'"],
-        objectSrc: ["'none'"], frameAncestors: ["'none'"], upgradeInsecureRequests: null,
+        workerSrc: ["'self'"], objectSrc: ["'none'"], frameAncestors: ["'none'"], upgradeInsecureRequests: null,
       },
     },
     strictTransportSecurity: options.cookieSecure,
@@ -69,7 +72,7 @@ export async function buildApp(options: AppOptions) {
     if (request.url.startsWith("/api/") && !reply.hasHeader("cache-control")) reply.header("cache-control", "no-store");
   });
 
-  const auth = createAuth(db, { cookieSecure: options.cookieSecure, loginLimit: options.loginLimit ?? 10, passwordCost: options.passwordCost });
+  const auth = createAuth(db, { cookieSecure: options.cookieSecure, loginLimit: options.loginLimit ?? 10, signupLimit, passwordCost: options.passwordCost });
   app.get("/api/health", async () => {
     db.prepare("SELECT 1").get();
     return { status: "ok" };
@@ -83,6 +86,7 @@ export async function buildApp(options: AppOptions) {
     secured.addHook("onRequest", auth.requireUser);
     await secured.register(studyRoutes(db, clock));
     await secured.register(quizRoutes(db, clock));
+    await secured.register(classRoutes(db, { clock, joinLimit: signupLimit }));
   });
 
   const hasWeb = existsSync(join(webRoot, "index.html"));

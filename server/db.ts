@@ -55,6 +55,32 @@ const MIGRATIONS = [
      correct INTEGER,
      PRIMARY KEY (quiz_id, position)
    ) STRICT, WITHOUT ROWID;`,
+  // Offline reviews can arrive late, so each card remembers its newest one.
+  `ALTER TABLE cards ADD COLUMN last_reviewed_at INTEGER NOT NULL DEFAULT 0;
+   UPDATE cards SET last_reviewed_at = COALESCE(
+     (SELECT MAX(r.reviewed_at) FROM reviews r WHERE r.user_id = cards.user_id AND r.word_id = cards.word_id), 0);
+   CREATE TABLE classes (
+     id INTEGER PRIMARY KEY,
+     owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     name TEXT NOT NULL,
+     code TEXT NOT NULL UNIQUE,
+     created_at INTEGER NOT NULL
+   ) STRICT;
+   CREATE INDEX classes_owner ON classes(owner_id);
+   CREATE TABLE class_members (
+     class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+     joined_at INTEGER NOT NULL,
+     PRIMARY KEY (class_id, user_id)
+   ) STRICT, WITHOUT ROWID;
+   CREATE INDEX class_members_user ON class_members(user_id);
+   CREATE TABLE assignments (
+     id INTEGER PRIMARY KEY,
+     class_id INTEGER NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+     category TEXT NOT NULL,
+     due_on TEXT NOT NULL,
+     UNIQUE (class_id, category)
+   ) STRICT;`,
 ];
 
 export function openDatabase(path: string): DatabaseSync {

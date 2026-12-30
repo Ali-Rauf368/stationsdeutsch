@@ -1,14 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
+import { Volume2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Quiz, QuizAnswer, QuizMode, Word } from "../../../shared/types.ts";
 import { api, queryClient, useVocabulary, withRetry } from "../api.ts";
-import { Await, CategorySelect, German, Picture, SpeakButton, useKeys, usePageTitle } from "../ui.tsx";
+import { Await, CategorySelect, German, Picture, SpeakButton, canSpeak, speak, useKeys, usePageTitle } from "../ui.tsx";
 
 const MODES: { id: QuizMode; title: string; text: string }[] = [
   { id: "picture", title: "Picture", text: "See a picture, choose the German word" },
   { id: "german", title: "Meaning", text: "Read the German word, choose the English one" },
   { id: "article", title: "der, die or das", text: "Choose the right article" },
   { id: "typing", title: "Typing", text: "Write the German word yourself" },
+  ...(canSpeak ? [{ id: "listening" as const, title: "Listening", text: "Hear the German word, choose the English one" }] : []),
 ];
 
 export function QuizPage() {
@@ -68,6 +70,8 @@ function Round({ quiz, words, again, change }: { quiz: Quiz; words: Map<number, 
   };
   const next = () => { setIndex(index + 1); setGiven(""); answer.reset(); };
   useEffect(() => { if (result) nextButton.current?.focus(); }, [result]);
+  const spoken = quiz.mode === "listening" ? question?.prompt : undefined;
+  useEffect(() => { if (spoken) speak(spoken); }, [spoken]);
   useKeys((key) => {
     const option = question?.options?.[Number(key) - 1];
     if (!option || result) return false;
@@ -101,16 +105,16 @@ function Round({ quiz, words, again, change }: { quiz: Quiz; words: Map<number, 
       <p className="muted">Question {index + 1} of {total}</p>
       <article className="panel card">
         {question.wordId && <Picture word={{ id: question.wordId }} alt={quiz.mode === "picture" ? "Which item is this?" : ""} />}
-        <p className="prompt" lang={quiz.mode === "german" || quiz.mode === "article" ? "de" : undefined}>
-          {question.prompt || "What is this in German?"}
-        </p>
+        {spoken
+          ? <><button type="button" className="button" onClick={() => speak(spoken)}><Volume2 aria-hidden />Play again</button><p className="prompt">What did you hear?</p></>
+          : <p className="prompt" lang={quiz.mode === "german" || quiz.mode === "article" ? "de" : undefined}>{question.prompt || "What is this in German?"}</p>}
       </article>
       {question.options ? (
         <div className={quiz.mode === "article" ? "options three" : "options"}>
           {question.options.map((o, i) => {
             const state = !result ? "" : o === result.solution ? "right" : o === given ? "wrong" : "";
             return (
-              <button key={o} className={`button ${state}`} disabled={!!result || answer.isPending} lang={quiz.mode === "german" ? undefined : "de"} onClick={() => choose(o)}>
+              <button key={o} className={`button ${state}`} disabled={!!result || answer.isPending} lang={quiz.mode === "german" || quiz.mode === "listening" ? undefined : "de"} onClick={() => choose(o)}>
                 <kbd aria-hidden>{i + 1}</kbd>{o}
               </button>
             );

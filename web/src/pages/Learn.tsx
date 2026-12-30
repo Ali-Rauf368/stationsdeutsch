@@ -1,8 +1,10 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { RATINGS, type Rating, type ReviewResult, type StudyCard, type StudyQueue, type Word } from "../../../shared/types.ts";
-import { api, queryClient, useVocabulary, withRetry } from "../api.ts";
+import { RATINGS, type Rating, type StudyCard, type StudyQueue, type User, type Word } from "../../../shared/types.ts";
+import { schedule } from "../../../shared/schedule.ts";
+import { save, savedApi, useVocabulary } from "../api.ts";
+import { addReview, pendingReviews, sync } from "../offline.ts";
 import { Await, CategorySelect, German, Picture, SpeakButton, speak, useKeys, usePageTitle } from "../ui.tsx";
 
 const LABELS: Record<Rating, string> = { again: "Forgot", hard: "Hard", good: "Good", easy: "Easy" };
@@ -17,15 +19,23 @@ function formatWait(ms: number) {
   return days === 1 ? "tomorrow" : `${days} days`;
 }
 
-export function Learn() {
+export function Learn({ user }: { user: User }) {
   usePageTitle("Learn");
   const [params, setParams] = useSearchParams();
   const topic = params.get("topic") ?? "";
   const [round, setRound] = useState(0);
   const vocabulary = useVocabulary();
+  const path = `/study/queue${topic ? `?category=${encodeURIComponent(topic)}` : ""}`;
   const queue = useQuery({
     queryKey: ["queue", topic, round],
-    queryFn: () => api<StudyQueue>(`/study/queue${topic ? `?category=${encodeURIComponent(topic)}` : ""}`),
+    queryFn: async () => {
+      // Send waiting answers first, or the server would offer those words again.
+      await sync(user.id);
+      const data = await savedApi<StudyQueue>(path);
+      const waiting = new Set(pendingReviews(user.id).map((r) => r.wordId));
+      // A saved queue already reflects earlier answers, including words that must come back.
+      return { ...data, cards: data.cards.filter((c) => c.state.dueAt > 0 || !waiting.has(c.wordId)) };
+    },
     staleTime: Infinity, gcTime: 0, refetchOnReconnect: false,
   });
   return (
@@ -34,43 +44,44 @@ export function Learn() {
       <CategorySelect value={topic} onChange={(id) => setParams(id ? { topic: id } : {})} />
       <Await query={vocabulary}>{(v) => (
         <Await query={queue}>{(q) => (
-          <Session key={`${topic}/${round}`} cards={q.cards} words={v.byId} onMore={() => setRound(round + 1)} />
+          <Session key={`${topic}/${round}`} user={user} path={path} cards={q.cards} words={v.byId} onMore={() => setRound(round + 1)} />
         )}</Await>
       )}</Await>
     </div>
   );
 }
 
-function Session({ cards, words, onMore }: { cards: StudyCard[]; words: Map<number, Word>; onMore: () => void }) {
+function Session({ user, path, cards, words, onMore }: { user: User; path: string; cards: StudyCard[]; words: Map<number, Word>; onMore: () => void }) {
   const [pending, setPending] = useState(cards);
   const [revealed, setRevealed] = useState(false);
   const [done, setDone] = useState(0);
-  const reviewId = useRef<string | null>(null);
   const card = pending[0];
   const word = card && words.get(card.wordId);
 
-  const rate = useMutation({
-    // The id stays the same until the server confirms, so a retry can't count twice.
-    mutationFn: (rating: Rating) => {
-      const id = (reviewId.current ??= randomId());
-      return withRetry(() => api<ReviewResult>("/study/reviews", "POST", { id, wordId: card!.wordId, rating }));
-    },
-    onSuccess: (result) => {
-      reviewId.current = null;
-      void queryClient.invalidateQueries({ queryKey: ["stats"] });
-      const returns = result.dueAt - Date.now() <= SAME_SESSION;
-      setPending(([, ...rest]) => (returns ? [...rest, result.card] : rest));
-      if (!returns) setDone((n) => n + 1);
-      setRevealed(false);
-    },
-  });
+  // Load the pictures now, so the round can be finished without a connection.
+  useEffect(() => { for (const c of cards) new Image().src = `/images/${c.wordId}.jpg`; }, [cards]);
+
+  // The answer is stored on the device and sent in the background, so learning never waits for the network.
+  const rate = (rating: Rating) => {
+    if (!card) return;
+    const now = Date.now();
+    const state = schedule(card.state, rating, now, user.timezone);
+    addReview(user, card.wordId, rating, now);
+    const returns = state.dueAt - now <= SAME_SESSION;
+    const rest = pending.slice(1);
+    const remaining = returns ? [...rest, { wordId: card.wordId, state }] : rest;
+    setPending(remaining);
+    save(path, { cards: remaining, dueCount: 0, newCount: 0 } satisfies StudyQueue);
+    if (!returns) setDone(done + 1);
+    setRevealed(false);
+  };
   const reveal = () => { setRevealed(true); if (word) speak(word); };
   useKeys((key) => {
     if (!card) return false;
     if (!revealed) { if (key !== " " && key !== "Enter") return false; reveal(); return true; }
     const rating = RATINGS[Number(key) - 1];
-    if (!rating || rate.isPending) return false;
-    rate.mutate(rating);
+    if (!rating) return false;
+    rate(rating);
     return true;
   });
 
@@ -86,38 +97,29 @@ function Session({ cards, words, onMore }: { cards: StudyCard[]; words: Map<numb
       </div>
     );
   }
+  const now = Date.now();
   return (
     <>
       <div className="progress" role="progressbar" aria-label="Words finished" aria-valuemin={0} aria-valuemax={done + pending.length} aria-valuenow={done}>
         <i style={{ width: `${(100 * done) / (done + pending.length)}%` }} />
       </div>
       <article className="panel card">
-        <p className="muted">{card.isNew ? "New word" : "Review"}</p>
+        <p className="muted">{card.state.reps === 0 ? "New word" : "Review"}</p>
         <Picture word={word} />
         <p className="prompt">{word.english}</p>
         <div className="answer" aria-live="polite">
           {revealed && <><German word={word} /><SpeakButton word={word} /></>}
         </div>
       </article>
-      {rate.error && <p className="error" role="alert">{rate.error.message} Your answer isn't saved yet: choose it again.</p>}
       {revealed ? (
         <div className="ratings" role="group" aria-label="How well did you know it?">
           {RATINGS.map((r, i) => (
-            <button key={r} className="button" disabled={rate.isPending} onClick={() => rate.mutate(r)}>
-              <strong>{LABELS[r]}</strong><small>{formatWait(card.next[r])}</small><kbd aria-hidden>{i + 1}</kbd>
+            <button key={r} className="button" onClick={() => rate(r)}>
+              <strong>{LABELS[r]}</strong><small>{formatWait(schedule(card.state, r, now, user.timezone).dueAt - now)}</small><kbd aria-hidden>{i + 1}</kbd>
             </button>
           ))}
         </div>
       ) : <button className="button primary big" onClick={reveal}>Show German word</button>}
     </>
   );
-}
-
-/** crypto.randomUUID needs HTTPS; this also works on a plain-HTTP home network. */
-function randomId() {
-  const b = crypto.getRandomValues(new Uint8Array(16));
-  b[6] = (b[6]! & 0x0f) | 0x40;
-  b[8] = (b[8]! & 0x3f) | 0x80;
-  const hex = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
 }

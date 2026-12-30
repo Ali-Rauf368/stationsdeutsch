@@ -116,10 +116,12 @@ describe("request protection", () => {
     expect(text.statusCode).toBe(415);
   });
 
-  it("limits sign-in attempts", async () => {
+  it("limits sign-in attempts per account, not per network", async () => {
     const limited = await buildApp({ db, passwordCost, cookieSecure: true, loginLimit: 2, webRoot: "/nonexistent" });
-    const attempt = () => limited.inject({ method: "POST", url: "/api/auth/login", payload: { email: "a@b.de", password: "x" } });
+    const attempt = (email = "a@b.de") => limited.inject({ method: "POST", url: "/api/auth/login", payload: { email, password: "x" } });
     expect([(await attempt()).statusCode, (await attempt()).statusCode, (await attempt()).statusCode]).toEqual([401, 401, 429]);
+    expect((await attempt("A@B.de ")).statusCode).toBe(429);
+    expect((await attempt("classmate@b.de")).statusCode).toBe(401);
     await limited.close();
   });
 
@@ -150,7 +152,7 @@ describe("study", () => {
     const first = await review(c, 5, "good", id);
     const retry = await review(c, 5, "good", id);
     expect(retry.statusCode).toBe(200);
-    expect(retry.json().dueAt).toBe(first.json().dueAt);
+    expect(retry.json()).toEqual(first.json());
     expect((await stats(c)).reviewedToday).toBe(1);
   });
 
@@ -195,14 +197,14 @@ describe("quizzes", () => {
   const answer = (c: Client, quiz: Quiz, position: number, text: string) =>
     c.send("POST", `/api/quizzes/${quiz.id}/answers`, { position, answer: text });
 
-  it.each(["picture", "german", "article", "typing"] as const)("grades a %s quiz on the server", async (mode) => {
+  it.each(["picture", "german", "article", "typing", "listening"] as const)("grades a %s quiz on the server", async (mode) => {
     const c = await signUp();
     const quiz = await create(c, mode);
     expect(quiz.questions).toHaveLength(10);
     for (const q of quiz.questions) {
       const { word_id } = db.prepare("SELECT word_id FROM quiz_questions WHERE quiz_id = ? AND position = ?").get(quiz.id, q.position) as { word_id: number };
       const w = findWord(word_id)!;
-      const right = { picture: withArticle(w), german: w.english, article: w.article, typing: w.german }[mode];
+      const right = { picture: withArticle(w), german: w.english, article: w.article, typing: w.german, listening: w.english }[mode];
       if (q.options) expect(q.options).toContain(right);
       expect((await answer(c, quiz, q.position, right)).json()).toMatchObject({ correct: true, wordId: w.id });
     }

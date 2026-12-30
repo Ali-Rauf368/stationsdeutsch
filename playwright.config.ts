@@ -13,8 +13,8 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "node server/main.ts",
+    command: "node e2e/server.ts",
     url: `http://127.0.0.1:${port}/api/health`,
-    env: { PORT: String(port), DATABASE_PATH: ":memory:" },
+    env: { PORT: String(port) },
   },
 });

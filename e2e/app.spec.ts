@@ -81,7 +81,7 @@ test("finish a picture quiz and a typing question", async ({ page }) => {
   await page.getByRole("button", { name: "Change quiz" }).click();
   await page.getByText("Write the German word yourself").click();
   await page.getByRole("button", { name: "Start 10 questions" }).click();
-  await page.getByLabel("German word").fill("Unsinn");
+  await page.getByRole("textbox", { name: "German word" }).fill("Unsinn");
   await page.keyboard.press("Enter");
   await expect(page.getByText("Not quite")).toBeVisible();
 });
@@ -103,9 +103,60 @@ test("search words, change settings, sign out", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
 });
 
+test("a teacher sets homework and follows a learner", async ({ page, browser }, info) => {
+  await signUp(page);
+  await page.goto("/classes");
+  await page.getByLabel("Class name").fill("Station 3");
+  await page.getByRole("button", { name: "Create class" }).click();
+  const code = await page.locator(".code").innerText();
+  await page.getByLabel("Topic").selectOption("laboratory");
+  await page.getByLabel("Due").fill("2030-01-15");
+  await page.getByRole("button", { name: "Set homework" }).click();
+  await expect(page.getByText("0 of 0 done")).toBeVisible();
+
+  const context = await browser.newContext({ baseURL: info.project.use.baseURL! });
+  const learner = await context.newPage();
+  await signUp(learner);
+  await learner.goto("/classes");
+  await learner.getByLabel("Class code").fill(code.toLowerCase());
+  await learner.getByRole("button", { name: "Join class" }).click();
+  await learner.getByRole("link", { name: /Laboratory/ }).click();
+  await learner.getByRole("button", { name: "Show German word" }).click();
+  await learner.getByRole("button", { name: "Good" }).click();
+  await learner.getByRole("link", { name: "Today" }).click();
+  await expect(learner.getByRole("heading", { name: "Homework" })).toBeVisible();
+  await context.close();
+
+  await page.reload();
+  await expect(page.getByRole("row", { name: /Mina/ })).toContainText("1 / 15");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("learn offline, even after a reload, and sync later", async ({ page, context }) => {
+  await signUp(page);
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.getByRole("link", { name: "Start learning" }).click();
+  await expect(page.getByText("Underpad")).toBeVisible();
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  const rate = async (name: string) => {
+    await page.getByRole("button", { name: "Show German word" }).click();
+    await page.getByRole("button", { name }).click();
+  };
+  await rate("Good");
+  await rate("Good");
+  await expect(page.getByText("2 answers saved on this device")).toBeVisible();
+  await page.reload();
+  await expect(page.locator(".prompt")).toHaveText("Mask");
+  await rate("Good");
+  await context.setOffline(false);
+  await expect.poll(async () => (await (await page.request.get("/api/stats")).json()).reviewedToday).toBe(3);
+  await expect(page.getByText("You're offline")).toBeHidden();
+});
+
 test("no page scrolls sideways", async ({ page }) => {
   await signUp(page);
-  for (const path of ["/", "/learn", "/quiz", "/words", "/settings"]) {
+  for (const path of ["/", "/learn", "/quiz", "/words", "/classes", "/settings"]) {
     await page.goto(path);
     await expect(page.locator("main h1")).toBeAttached();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { User } from "../../../shared/types.ts";
-import { useStats, useVocabulary } from "../api.ts";
+import { useClasses, useStats, useVocabulary } from "../api.ts";
+import { Homework } from "./Classes.tsx";
 import { Await, German, Picture, usePageTitle } from "../ui.tsx";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -11,6 +12,7 @@ export function Home({ user }: { user: User }) {
   usePageTitle("Today");
   const stats = useStats();
   const vocabulary = useVocabulary();
+  const homework = useClasses().data?.joined.filter((c) => c.assignments.some((a) => a.started < a.total)) ?? [];
   return (
     <Await query={stats}>{(s) => {
       const waiting = s.dueCount + s.newCount;
@@ -36,6 +38,8 @@ export function Home({ user }: { user: User }) {
               <div><dt>Words started</dt><dd>{s.categories.reduce((n, c) => n + c.started, 0)}<small> / {s.categories.reduce((n, c) => n + c.total, 0)}</small></dd></div>
             </dl>
           </section>
+
+          {homework.length > 0 && <section><h2>Homework</h2><Homework classes={homework} /></section>}
 
           <section>
             <h2>Topics</h2>

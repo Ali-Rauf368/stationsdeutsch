@@ -3,9 +3,13 @@
 Learn 220 German words for things you find in a hospital, with pictures, articles and pronunciation. Made for nurses, carers and trainees who are learning German for work.
 
 - **Learn**: flashcards with spaced repetition. Words you forget come back within the round, words you know come back days or weeks later.
-- **Quiz**: match pictures or meanings, choose *der, die* or *das*, or type the word.
+- **Quiz**: match pictures or meanings, choose *der, die* or *das*, type the word, or recognise it by ear.
 - **Words**: search all 220 words in German or English and listen to them.
 - **Today**: what is due, your streak, progress by topic and the words you get wrong most.
+
+- **Classes**: a teacher creates a class, shares its code, sets homework by topic and sees how each learner is doing. Learners see what the teacher can see before they join, and can leave at any time.
+- **Offline**: learn without a connection. Answers are kept on the device and sent when it is back. You can also install the app on your home screen.
+- **Your data**: download everything stored about you, or delete your account.
 
 It works on phones and computers, by keyboard or touch, in light and dark mode.
 
@@ -38,6 +42,8 @@ Or with Docker: `docker compose up --build`, then open http://localhost:4700.
 
 To back up a running app: `sqlite3 data/stationsdeutsch.db ".backup backup.db"`.
 
+Offline mode needs HTTPS, except on `localhost`. There is no password reset by email yet.
+
 ## How it is built
 
 | Folder | Contents |
@@ -47,11 +53,13 @@ To back up a running app: `sqlite3 data/stationsdeutsch.db ".backup backup.db"`.
 | `shared/` | Types, review scheduling and answer checking |
 | `scripts/` | Rebuilds the word list and pictures from the source PDF |
 
-- **Reviews are never counted twice.** The browser gives each review an id, so it can safely retry when a response gets lost.
+- **Learning never waits for the network.** The browser schedules each answer with the same code as the server, stores it, and sends it in the background. Every answer has its own id, so sending it again after a lost response never counts twice. Late answers count for the day they were given and never undo a newer one from another device.
+- **Private data stays out of the offline cache.** The service worker only stores the app and pictures. Saved progress is removed at sign-out. Unsent answers stay on the device, for that account only.
 - **Quizzes are graded on the server**, and only the first answer counts.
 - **Quiz options are never ambiguous.** Some words share a meaning (*Steckbecken* and *Bettpfanne*) or have pictures that look alike. They are never offered against each other.
 - **Days follow the learner's time zone**, including clock changes.
-- **Accounts:** passwords are hashed with scrypt, session tokens are stored only as hashes, and sign-in attempts are limited. Cross-site writes are blocked.
+- **Database changes are numbered migrations** that run at startup. A test upgrades a first-release database.
+- **Accounts:** passwords are hashed with scrypt, session tokens are stored only as hashes, and sign-in attempts are limited per account, so a whole class can use one network. Cross-site writes are blocked.
 
 ## Tests
 

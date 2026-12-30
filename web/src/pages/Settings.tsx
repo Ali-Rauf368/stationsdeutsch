@@ -1,12 +1,14 @@
 import { useMutation } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import type { User } from "../../../shared/types.ts";
-import { api, queryClient } from "../api.ts";
+import { api, clearSaved, queryClient, save as saveLocally } from "../api.ts";
+import { forgetPending, sync } from "../offline.ts";
 import { usePageTitle } from "../ui.tsx";
 
 const values = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); return Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>; };
 
 function signedOut() {
+  clearSaved();
   queryClient.setQueryData(["me"], null);
   queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== "me" && q.queryKey[0] !== "vocabulary" });
 }
@@ -16,11 +18,11 @@ export function Settings({ user }: { user: User }) {
   const zones = [...new Set([user.timezone, ...Intl.supportedValuesOf("timeZone")])].sort();
   const save = useMutation({
     mutationFn: (v: Record<string, string>) => api<User>("/me", "PATCH", { name: v.name, dailyNew: Number(v.dailyNew), timezone: v.timezone }),
-    onSuccess: (u) => { queryClient.setQueryData(["me"], u); void queryClient.invalidateQueries({ queryKey: ["stats"] }); },
+    onSuccess: (u) => { saveLocally("/me", u); queryClient.setQueryData(["me"], u); void queryClient.invalidateQueries({ queryKey: ["stats"] }); },
   });
   const password = useMutation({ mutationFn: ({ body }: { body: object; form: HTMLFormElement }) => api("/me/password", "POST", body), onSuccess: (_r, { form }) => form.reset() });
-  const logout = useMutation({ mutationFn: () => api("/auth/logout", "POST"), onSuccess: signedOut });
-  const remove = useMutation({ mutationFn: (body: object) => api("/me/delete", "POST", body), onSuccess: signedOut });
+  const logout = useMutation({ mutationFn: async () => { await sync(user.id); return api("/auth/logout", "POST"); }, onSuccess: signedOut });
+  const remove = useMutation({ mutationFn: (body: object) => api("/me/delete", "POST", body), onSuccess: () => { forgetPending(user.id); signedOut(); } });
 
   return (
     <div className="narrow stack wide-gap">
@@ -48,10 +50,11 @@ export function Settings({ user }: { user: User }) {
         <p className="muted">Signed in as {user.email}</p>
         {logout.error && <p className="error" role="alert">{logout.error.message}</p>}
         <p><button className="button" onClick={() => logout.mutate()} disabled={logout.isPending}>Sign out</button></p>
+        <p><a className="button" href="/api/me/export" download>Download my data</a></p>
         <details>
           <summary>Delete account</summary>
           <form className="stack" onSubmit={(e) => remove.mutate(values(e))}>
-            <p>This deletes your account and all your progress. It can't be undone.</p>
+            <p>This deletes your account and all your progress, including classes you teach. It can't be undone.</p>
             <label className="field"><span>Password</span><input name="password" type="password" required autoComplete="current-password" /></label>
             {remove.error && <p className="error" role="alert">{remove.error.message}</p>}
             <p><button className="button danger" disabled={remove.isPending}>Delete my account</button></p>

@@ -28,7 +28,7 @@ const passwordChange = z.object({ currentPassword: z.string().max(200), newPassw
 interface UserRow { id: number; email: string; name: string; daily_new: number; timezone: string; password_hash: string }
 const toUser = (r: UserRow): User => ({ id: r.id, email: r.email, name: r.name, dailyNew: r.daily_new, timezone: r.timezone });
 
-export function createAuth(db: DatabaseSync, options: { cookieSecure: boolean; loginLimit: number; passwordCost?: number }) {
+export function createAuth(db: DatabaseSync, options: { cookieSecure: boolean; loginLimit: number; signupLimit: number; passwordCost?: number }) {
   const cookieOptions = { path: "/", httpOnly: true, sameSite: "lax", secure: options.cookieSecure } as const;
   const findById = (id: number) => db.prepare("SELECT * FROM users WHERE id = ?").get(id) as unknown as UserRow;
 
@@ -51,10 +51,20 @@ export function createAuth(db: DatabaseSync, options: { cookieSecure: boolean; l
 
   async function routes(app: FastifyInstance) {
     const limited = { config: { rateLimit: { max: options.loginLimit, timeWindow: "1 minute" } } };
+    // Counted per person, so a whole class can sign in from one network but nobody can guess at one account.
+    const perPerson = { config: { rateLimit: {
+      ...limited.config.rateLimit,
+      hook: "preHandler" as const,
+      keyGenerator: (request: FastifyRequest) => {
+        const email = (request.body as { email?: unknown } | null)?.email;
+        return `${request.ip} ${typeof email === "string" ? email.trim().toLowerCase().slice(0, 254) : ""}`;
+      },
+    } } };
+    const signup = { config: { rateLimit: { max: options.signupLimit, timeWindow: "1 minute" } } };
     // Checked for unknown emails too, so response time doesn't reveal who has an account.
     const decoyHash = await hashPassword(randomBytes(16).toString("hex"), options.passwordCost);
 
-    app.post("/api/auth/register", limited, async (request, reply) => {
+    app.post("/api/auth/register", signup, async (request, reply) => {
       const body = registration.parse(request.body);
       const hash = await hashPassword(body.password, options.passwordCost);
       const added = db.prepare(
@@ -66,7 +76,7 @@ export function createAuth(db: DatabaseSync, options: { cookieSecure: boolean; l
       return reply.code(201).send(toUser(findById(id)));
     });
 
-    app.post("/api/auth/login", limited, async (request, reply) => {
+    app.post("/api/auth/login", perPerson, async (request, reply) => {
       const body = credentials.parse(request.body);
       const row = db.prepare("SELECT * FROM users WHERE email = ?").get(body.email) as UserRow | undefined;
       const valid = await verifyPassword(body.password, row?.password_hash ?? decoyHash);
@@ -87,6 +97,20 @@ export function createAuth(db: DatabaseSync, options: { cookieSecure: boolean; l
       const next = { ...request.user, ...settings.parse(request.body) };
       db.prepare("UPDATE users SET name = ?, daily_new = ?, timezone = ? WHERE id = ?").run(next.name, next.dailyNew, next.timezone, next.id);
       return next;
+    });
+
+    app.get("/api/me/export", { onRequest: requireUser }, async (request, reply) => {
+      const { id } = request.user;
+      const all = (sql: string) => db.prepare(sql).all(id);
+      reply.header("content-disposition", 'attachment; filename="stationsdeutsch-export.json"');
+      return {
+        account: request.user,
+        cards: all("SELECT word_id, interval_days, ease, reps, lapses, due_at, introduced_on, last_reviewed_at FROM cards WHERE user_id = ?"),
+        reviews: all("SELECT word_id, rating, reviewed_at, local_date FROM reviews WHERE user_id = ? ORDER BY reviewed_at"),
+        quizAnswers: all("SELECT z.mode, z.created_at, q.word_id, q.correct FROM quizzes z JOIN quiz_questions q ON q.quiz_id = z.id WHERE z.user_id = ? ORDER BY z.created_at, q.position"),
+        classesJoined: all("SELECT c.name, m.joined_at FROM class_members m JOIN classes c ON c.id = m.class_id WHERE m.user_id = ?"),
+        classesTaught: all("SELECT name, created_at FROM classes WHERE owner_id = ?"),
+      };
     });
 
     app.post("/api/me/password", { ...limited, onRequest: requireUser }, async (request, reply) => {
