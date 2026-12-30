@@ -1,0 +1,2041 @@
+{
+ "categories": [
+  {
+   "id": "basics",
+   "german": "Grundausstattung, Hygiene, Körperpflege und Geräte",
+   "english": "Basic equipment & body care"
+  },
+  {
+   "id": "mobility",
+   "german": "Mobilität und Gehhilfen",
+   "english": "Mobility & walking aids"
+  },
+  {
+   "id": "furniture",
+   "german": "Krankenhausmöbel und Pflege",
+   "english": "Hospital furniture"
+  },
+  {
+   "id": "examination",
+   "german": "Pflege- und Untersuchungsmaterial",
+   "english": "Examination supplies"
+  },
+  {
+   "id": "care",
+   "german": "Weitere Pflegeutensilien",
+   "english": "More care items"
+  },
+  {
+   "id": "devices",
+   "german": "Medizinische Geräte",
+   "english": "Medical devices"
+  },
+  {
+   "id": "medication",
+   "german": "Medikamente und medizinisches Material",
+   "english": "Medication & supplies"
+  },
+  {
+   "id": "wounds",
+   "german": "Wundversorgung und Verbandsmaterial",
+   "english": "Wound care & dressings"
+  },
+  {
+   "id": "hygiene",
+   "german": "Hygiene und Schutz",
+   "english": "Hygiene & protection"
+  },
+  {
+   "id": "laboratory",
+   "german": "Labor und Diagnostik",
+   "english": "Laboratory & diagnostics"
+  },
+  {
+   "id": "ward",
+   "german": "Weitere Stationsgegenstände",
+   "english": "More ward items"
+  }
+ ],
+ "words": [
+  {
+   "id": 1,
+   "category": "basics",
+   "article": "die",
+   "german": "Unterlage",
+   "english": "Underpad",
+   "picture": "group-1",
+   "source": null
+  },
+  {
+   "id": 2,
+   "category": "basics",
+   "article": "plural",
+   "german": "Einmalhandschuhe",
+   "english": "Disposable gloves",
+   "picture": "group-2",
+   "source": "https://commons.wikimedia.org/wiki/File:USMC-120719-M-BC491-224.jpg"
+  },
+  {
+   "id": 3,
+   "category": "basics",
+   "article": "die",
+   "german": "Maske",
+   "english": "Mask",
+   "picture": "https://commons.wikimedia.org/wiki/File:Surgical_face_mask.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Surgical_face_mask.jpg"
+  },
+  {
+   "id": 4,
+   "category": "basics",
+   "article": "die",
+   "german": "FFP2-Maske",
+   "english": "FFP2 respirator",
+   "picture": "11aaf194d4750ba2",
+   "source": null
+  },
+  {
+   "id": 5,
+   "category": "basics",
+   "article": "der",
+   "german": "Waschlappen",
+   "english": "Washcloth",
+   "picture": "https://commons.wikimedia.org/wiki/File:Orange_washcloth_at_Tunnicliff%27s.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Orange_washcloth_at_Tunnicliff%27s.jpg"
+  },
+  {
+   "id": 6,
+   "category": "basics",
+   "article": "die",
+   "german": "Waschschüssel",
+   "english": "Washing bowl",
+   "picture": "6dac802a45360c32",
+   "source": null
+  },
+  {
+   "id": 7,
+   "category": "basics",
+   "article": "das",
+   "german": "Handtuch",
+   "english": "Towel",
+   "picture": "https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Zusammengelegte_Handt%C3%BCcher.jpg"
+  },
+  {
+   "id": 8,
+   "category": "basics",
+   "article": "das",
+   "german": "Steckbecken",
+   "english": "Bedpan",
+   "picture": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Bedpans.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Bedpans.png"
+  },
+  {
+   "id": 9,
+   "category": "basics",
+   "article": "die",
+   "german": "Urinflasche",
+   "english": "Urine bottle",
+   "picture": "3fbfb732ecdfb33d",
+   "source": null
+  },
+  {
+   "id": 10,
+   "category": "basics",
+   "article": "die",
+   "german": "Nierenschale",
+   "english": "Kidney dish",
+   "picture": "https://commons.wikimedia.org/wiki/File:2008-04_Nierenschalen.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:2008-04_Nierenschalen.jpg"
+  },
+  {
+   "id": 11,
+   "category": "basics",
+   "article": "die",
+   "german": "Kompresse",
+   "english": "Gauze swab",
+   "picture": "group-11",
+   "source": "https://commons.wikimedia.org/wiki/File:Kohle-Saugkompresse.JPG"
+  },
+  {
+   "id": 12,
+   "category": "basics",
+   "article": "das",
+   "german": "Pflaster",
+   "english": "Adhesive bandage",
+   "picture": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg"
+  },
+  {
+   "id": 13,
+   "category": "basics",
+   "article": "die",
+   "german": "Mullbinde",
+   "english": "Gauze bandage",
+   "picture": "https://commons.wikimedia.org/wiki/File:Mullbinden_Hartmann.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Mullbinden_Hartmann.JPG"
+  },
+  {
+   "id": 14,
+   "category": "basics",
+   "article": "das",
+   "german": "Fixierpflaster",
+   "english": "Medical fixation tape",
+   "picture": "https://commons.wikimedia.org/wiki/File:Albupore_surgical_tape.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Albupore_surgical_tape.jpg"
+  },
+  {
+   "id": 15,
+   "category": "basics",
+   "article": "die",
+   "german": "Schere",
+   "english": "Scissors",
+   "picture": "https://commons.wikimedia.org/wiki/File:Standard_household_scissors.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Standard_household_scissors.jpg"
+  },
+  {
+   "id": 16,
+   "category": "basics",
+   "article": "die",
+   "german": "Pinzette",
+   "english": "Tweezers",
+   "picture": "https://commons.wikimedia.org/wiki/File:Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tweezers_made_of_martensitic_stainless_steel_JIS_SUS410.jpg"
+  },
+  {
+   "id": 17,
+   "category": "basics",
+   "article": "plural",
+   "german": "Nitrilhandschuhe",
+   "english": "Nitrile gloves",
+   "picture": "group-2",
+   "source": "https://commons.wikimedia.org/wiki/File:USMC-120719-M-BC491-224.jpg"
+  },
+  {
+   "id": 18,
+   "category": "basics",
+   "article": "der",
+   "german": "Schutzkittel",
+   "english": "Protective gown",
+   "picture": "group-18",
+   "source": "https://commons.wikimedia.org/wiki/File:Cardiac_surgery_operating_room.jpg"
+  },
+  {
+   "id": 19,
+   "category": "basics",
+   "article": "die",
+   "german": "Einmalschürze",
+   "english": "Disposable apron",
+   "picture": "https://commons.wikimedia.org/wiki/File:Preparing_the_Cake_(5285262061).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Preparing_the_Cake_(5285262061).jpg"
+  },
+  {
+   "id": 20,
+   "category": "basics",
+   "article": "das",
+   "german": "Händedesinfektionsmittel",
+   "english": "Hand sanitiser",
+   "picture": "https://commons.wikimedia.org/wiki/File:COVID-19_au_B%C3%A9nin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:COVID-19_au_B%C3%A9nin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg"
+  },
+  {
+   "id": 21,
+   "category": "basics",
+   "article": "plural",
+   "german": "Desinfektionstücher",
+   "english": "Disinfectant wipes",
+   "picture": "https://commons.wikimedia.org/wiki/File:Erfrischungstuch.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Erfrischungstuch.jpg"
+  },
+  {
+   "id": 22,
+   "category": "basics",
+   "article": "plural",
+   "german": "Wattestäbchen",
+   "english": "Cotton buds",
+   "picture": "https://commons.wikimedia.org/wiki/File:White_menbo.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:White_menbo.jpg"
+  },
+  {
+   "id": 23,
+   "category": "basics",
+   "article": "der",
+   "german": "Tupfer",
+   "english": "Swab",
+   "picture": "0771f9c2590442bd",
+   "source": null
+  },
+  {
+   "id": 24,
+   "category": "basics",
+   "article": "der",
+   "german": "Urinbecher",
+   "english": "Urine specimen cup",
+   "picture": "group-24",
+   "source": "https://commons.wikimedia.org/wiki/File:Urinbecher.jpg"
+  },
+  {
+   "id": 25,
+   "category": "basics",
+   "article": "der",
+   "german": "Messbecher",
+   "english": "Measuring cup",
+   "picture": "https://commons.wikimedia.org/wiki/File:Simple_Measuring_Cup.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Simple_Measuring_Cup.jpg"
+  },
+  {
+   "id": 26,
+   "category": "basics",
+   "article": "das",
+   "german": "Bettlaken",
+   "english": "Bedsheet",
+   "picture": "group-26",
+   "source": "https://commons.wikimedia.org/wiki/File:Bettwaesche.jpg"
+  },
+  {
+   "id": 27,
+   "category": "basics",
+   "article": "das",
+   "german": "Spannbettlaken",
+   "english": "Fitted sheet",
+   "picture": "https://commons.wikimedia.org/wiki/File:Prze%C5%9Bcierad%C5%82o.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Prze%C5%9Bcierad%C5%82o.jpg"
+  },
+  {
+   "id": 28,
+   "category": "basics",
+   "article": "die",
+   "german": "Bettdecke",
+   "english": "Blanket / Duvet",
+   "picture": "group-26",
+   "source": "https://commons.wikimedia.org/wiki/File:La_cama_deshecha_(2724466831).jpg"
+  },
+  {
+   "id": 29,
+   "category": "basics",
+   "article": "das",
+   "german": "Kopfkissen",
+   "english": "Pillow",
+   "picture": "group-26",
+   "source": "https://commons.wikimedia.org/wiki/File:Dormeo_bedding_FLEUR_image_4.jpg"
+  },
+  {
+   "id": 30,
+   "category": "basics",
+   "article": "der",
+   "german": "Kissenbezug",
+   "english": "Pillowcase",
+   "picture": "group-26",
+   "source": "https://commons.wikimedia.org/wiki/File:Pillows_on_a_hotel_bed.jpg"
+  },
+  {
+   "id": 31,
+   "category": "basics",
+   "article": "der",
+   "german": "Matratzenschoner",
+   "english": "Mattress protector",
+   "picture": "https://commons.wikimedia.org/wiki/File:Madrasskydd.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Madrasskydd.JPG"
+  },
+  {
+   "id": 32,
+   "category": "basics",
+   "article": "die",
+   "german": "Waschlotion",
+   "english": "Washing lotion",
+   "picture": "6639fe951ca0644a",
+   "source": null
+  },
+  {
+   "id": 33,
+   "category": "basics",
+   "article": "das",
+   "german": "Duschgel",
+   "english": "Shower gel",
+   "picture": "8c5fc4567c92ccb9",
+   "source": null
+  },
+  {
+   "id": 34,
+   "category": "basics",
+   "article": "das",
+   "german": "Shampoo",
+   "english": "Shampoo",
+   "picture": "https://commons.wikimedia.org/wiki/File:Hair_wash_with_shampoo.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hair_wash_with_shampoo.jpg"
+  },
+  {
+   "id": 35,
+   "category": "basics",
+   "article": "die",
+   "german": "Körperlotion",
+   "english": "Body lotion",
+   "picture": "https://commons.wikimedia.org/wiki/File:Banff_Centre_lotion_and_shampoo.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Banff_Centre_lotion_and_shampoo.jpg"
+  },
+  {
+   "id": 36,
+   "category": "basics",
+   "article": "die",
+   "german": "Zahnbürste",
+   "english": "Toothbrush",
+   "picture": "https://commons.wikimedia.org/wiki/File:Toothbrush_20050716_004.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Toothbrush_20050716_004.jpg"
+  },
+  {
+   "id": 37,
+   "category": "basics",
+   "article": "die",
+   "german": "Zahnpasta",
+   "english": "Toothpaste",
+   "picture": "https://commons.wikimedia.org/wiki/File:Toothpasteonbrush.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Toothpasteonbrush.jpg"
+  },
+  {
+   "id": 38,
+   "category": "basics",
+   "article": "der",
+   "german": "Kamm",
+   "english": "Comb",
+   "picture": "https://commons.wikimedia.org/wiki/File:Plastic_comb%2C_2015-06-07.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Plastic_comb%2C_2015-06-07.jpg"
+  },
+  {
+   "id": 39,
+   "category": "basics",
+   "article": "die",
+   "german": "Haarbürste",
+   "english": "Hairbrush",
+   "picture": "https://commons.wikimedia.org/wiki/File:IMG-Haarb%C3%BCrstengebrauch.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:IMG-Haarb%C3%BCrstengebrauch.jpg"
+  },
+  {
+   "id": 40,
+   "category": "basics",
+   "article": "der",
+   "german": "Rasierer",
+   "english": "Razor",
+   "picture": "https://commons.wikimedia.org/wiki/File:Quattro_Titanium_Energy.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Quattro_Titanium_Energy.jpg"
+  },
+  {
+   "id": 41,
+   "category": "basics",
+   "article": "das",
+   "german": "Blutdruckmessgerät",
+   "english": "Blood pressure monitor",
+   "picture": "group-41",
+   "source": null
+  },
+  {
+   "id": 42,
+   "category": "basics",
+   "article": "die",
+   "german": "Blutdruckmanschette",
+   "english": "Blood pressure cuff",
+   "picture": "group-41",
+   "source": null
+  },
+  {
+   "id": 43,
+   "category": "basics",
+   "article": "das",
+   "german": "Stethoskop",
+   "english": "Stethoscope",
+   "picture": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Stethoscope-2.png"
+  },
+  {
+   "id": 44,
+   "category": "basics",
+   "article": "das",
+   "german": "Fieberthermometer",
+   "english": "Digital thermometer",
+   "picture": "https://commons.wikimedia.org/wiki/File:Mercury_Thermometer.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Mercury_Thermometer.jpg"
+  },
+  {
+   "id": 45,
+   "category": "basics",
+   "article": "das",
+   "german": "Pulsoximeter",
+   "english": "Pulse oximeter",
+   "picture": "https://commons.wikimedia.org/wiki/File:Wrist-oximeter.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Wrist-oximeter.jpg"
+  },
+  {
+   "id": 46,
+   "category": "basics",
+   "article": "das",
+   "german": "Blutzuckermessgerät",
+   "english": "Blood glucose meter",
+   "picture": "https://commons.wikimedia.org/wiki/File:Glucose_meters.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Glucose_meters.jpg"
+  },
+  {
+   "id": 47,
+   "category": "basics",
+   "article": "plural",
+   "german": "Teststreifen",
+   "english": "Test strips",
+   "picture": "f018f7d3e1797db5",
+   "source": null
+  },
+  {
+   "id": 48,
+   "category": "basics",
+   "article": "die",
+   "german": "Lanzette",
+   "english": "Lancet",
+   "picture": "https://commons.wikimedia.org/wiki/File:Stechhilfe_multiclix.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Stechhilfe_multiclix.JPG"
+  },
+  {
+   "id": 49,
+   "category": "basics",
+   "article": "die",
+   "german": "Waage",
+   "english": "Weighing scale",
+   "picture": "5e4517f738906cc1",
+   "source": null
+  },
+  {
+   "id": 50,
+   "category": "basics",
+   "article": "das",
+   "german": "EKG-Gerät",
+   "english": "ECG machine",
+   "picture": "group-50",
+   "source": null
+  },
+  {
+   "id": 51,
+   "category": "basics",
+   "article": "die",
+   "german": "Sauerstoffmaske",
+   "english": "Oxygen mask",
+   "picture": "group-51",
+   "source": "https://commons.wikimedia.org/wiki/File:Plastic_oxygen_mask_on_an_ER_patient.jpg"
+  },
+  {
+   "id": 52,
+   "category": "basics",
+   "article": "die",
+   "german": "Sauerstoffbrille",
+   "english": "Nasal cannula",
+   "picture": "https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Nasalprongs.JPG"
+  },
+  {
+   "id": 53,
+   "category": "basics",
+   "article": "der",
+   "german": "Infusionsständer",
+   "english": "IV pole",
+   "picture": "21720a50eb4af2ad",
+   "source": null
+  },
+  {
+   "id": 54,
+   "category": "basics",
+   "article": "die",
+   "german": "Infusionspumpe",
+   "english": "Infusion pump",
+   "picture": "https://commons.wikimedia.org/wiki/File:Infusionspumpe.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Infusionspumpe.JPG"
+  },
+  {
+   "id": 55,
+   "category": "basics",
+   "article": "das",
+   "german": "Absauggerät",
+   "english": "Suction machine",
+   "picture": "436380c529f20a18",
+   "source": null
+  },
+  {
+   "id": 56,
+   "category": "basics",
+   "article": "die",
+   "german": "Spritze",
+   "english": "Syringe",
+   "picture": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg"
+  },
+  {
+   "id": 57,
+   "category": "basics",
+   "article": "die",
+   "german": "Kanüle",
+   "english": "Needle / Cannula",
+   "picture": "e119b46d352bc38d",
+   "source": null
+  },
+  {
+   "id": 58,
+   "category": "basics",
+   "article": "der",
+   "german": "Katheter",
+   "english": "Catheter",
+   "picture": "https://commons.wikimedia.org/wiki/File:Catheter_dissasembled.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Catheter_dissasembled.jpg"
+  },
+  {
+   "id": 59,
+   "category": "basics",
+   "article": "der",
+   "german": "Urinbeutel",
+   "english": "Urine bag",
+   "picture": "435d296778757f18",
+   "source": null
+  },
+  {
+   "id": 60,
+   "category": "basics",
+   "article": "der",
+   "german": "Infusionsschlauch",
+   "english": "IV tubing",
+   "picture": "https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:ICU_IV_1.jpg"
+  },
+  {
+   "id": 61,
+   "category": "basics",
+   "article": "die",
+   "german": "Infusionsflasche",
+   "english": "IV fluid bottle",
+   "picture": "https://commons.wikimedia.org/wiki/File:Infusionen.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Infusionen.jpg"
+  },
+  {
+   "id": 62,
+   "category": "basics",
+   "article": "die",
+   "german": "Ampulle",
+   "english": "Ampoule",
+   "picture": "https://commons.wikimedia.org/wiki/File:Ampoule_pharmaceutique.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Ampoule_pharmaceutique.JPG"
+  },
+  {
+   "id": 63,
+   "category": "basics",
+   "article": "die",
+   "german": "Durchstechflasche",
+   "english": "Medication vial",
+   "picture": "https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg"
+  },
+  {
+   "id": 64,
+   "category": "basics",
+   "article": "der",
+   "german": "Medikamentenbecher",
+   "english": "Medication cup",
+   "picture": "f851b5e54957b457",
+   "source": null
+  },
+  {
+   "id": 65,
+   "category": "basics",
+   "article": "die",
+   "german": "Tablettendose",
+   "english": "Pill organizer",
+   "picture": "https://commons.wikimedia.org/wiki/File:Pilulier_semainier.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Pilulier_semainier.JPG"
+  },
+  {
+   "id": 66,
+   "category": "basics",
+   "article": "die",
+   "german": "Tablette",
+   "english": "Tablet / Pill",
+   "picture": "https://commons.wikimedia.org/wiki/File:Tabletten.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Tabletten.JPG"
+  },
+  {
+   "id": 67,
+   "category": "basics",
+   "article": "die",
+   "german": "Salbe",
+   "english": "Ointment",
+   "picture": "https://commons.wikimedia.org/wiki/File:Lanolinezalf_-_detail.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Lanolinezalf_-_detail.jpg"
+  },
+  {
+   "id": 68,
+   "category": "basics",
+   "article": "plural",
+   "german": "Augentropfen",
+   "english": "Eye drops",
+   "picture": "https://commons.wikimedia.org/wiki/File:Eye_drop.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Eye_drop.jpg"
+  },
+  {
+   "id": 69,
+   "category": "basics",
+   "article": "der",
+   "german": "Medikamentenwagen",
+   "english": "Medication trolley",
+   "picture": "group-69",
+   "source": null
+  },
+  {
+   "id": 70,
+   "category": "basics",
+   "article": "die",
+   "german": "Abwurfbox",
+   "english": "Sharps disposal container",
+   "picture": "https://commons.wikimedia.org/wiki/File:Abwurfbox.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Abwurfbox.jpg"
+  },
+  {
+   "id": 71,
+   "category": "mobility",
+   "article": "der",
+   "german": "Rollstuhl",
+   "english": "Wheelchair",
+   "picture": "https://commons.wikimedia.org/wiki/File:Man_in_wheelchair_with_AFO_braces_and_crutches_b.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_in_wheelchair_with_AFO_braces_and_crutches_b.jpg"
+  },
+  {
+   "id": 72,
+   "category": "mobility",
+   "article": "der",
+   "german": "Rollator",
+   "english": "Walking frame with wheels",
+   "picture": "https://commons.wikimedia.org/wiki/File:Rollator_2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Rollator_2.jpg"
+  },
+  {
+   "id": 73,
+   "category": "mobility",
+   "article": "der",
+   "german": "Gehstock",
+   "english": "Walking stick / Cane",
+   "picture": "https://commons.wikimedia.org/wiki/File:Une_canne_de_marchand_Ch%C3%A2lus.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Une_canne_de_marchand_Ch%C3%A2lus.jpg"
+  },
+  {
+   "id": 74,
+   "category": "mobility",
+   "article": "plural",
+   "german": "Gehstützen",
+   "english": "Crutches",
+   "picture": "https://commons.wikimedia.org/wiki/File:Man_standing_with_forearm_crutches.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Man_standing_with_forearm_crutches.jpg"
+  },
+  {
+   "id": 75,
+   "category": "mobility",
+   "article": "der",
+   "german": "Patientenlifter",
+   "english": "Patient lift",
+   "picture": "https://commons.wikimedia.org/wiki/File:Patientenlifter.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Patientenlifter.JPG"
+  },
+  {
+   "id": 76,
+   "category": "mobility",
+   "article": "das",
+   "german": "Rutschbrett",
+   "english": "Transfer board",
+   "picture": "https://commons.wikimedia.org/wiki/File:Transfer_board.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Transfer_board.jpg"
+  },
+  {
+   "id": 77,
+   "category": "mobility",
+   "article": "das",
+   "german": "Rollbrett",
+   "english": "Transfer board / Roller board",
+   "picture": "https://commons.wikimedia.org/wiki/File:Transfer_board.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Transfer_board.jpg"
+  },
+  {
+   "id": 78,
+   "category": "mobility",
+   "article": "der",
+   "german": "Gehwagen",
+   "english": "Walking frame",
+   "picture": "https://commons.wikimedia.org/wiki/File:Walker._frame.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Walker._frame.jpg"
+  },
+  {
+   "id": 79,
+   "category": "mobility",
+   "article": "die",
+   "german": "Fußstütze",
+   "english": "Footrest",
+   "picture": "d25fd58996fa5095",
+   "source": null
+  },
+  {
+   "id": 80,
+   "category": "mobility",
+   "article": "das",
+   "german": "Sitzkissen",
+   "english": "Seat cushion",
+   "picture": "https://commons.wikimedia.org/wiki/File:Kissen-Duerer.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Kissen-Duerer.jpg"
+  },
+  {
+   "id": 81,
+   "category": "mobility",
+   "article": "die",
+   "german": "Aufstehhilfe",
+   "english": "Standing aid",
+   "picture": "https://commons.wikimedia.org/wiki/File:Standing_frame.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Standing_frame.JPG"
+  },
+  {
+   "id": 82,
+   "category": "mobility",
+   "article": "der",
+   "german": "Bettgalgen",
+   "english": "Bed trapeze",
+   "picture": "group-82",
+   "source": null
+  },
+  {
+   "id": 83,
+   "category": "mobility",
+   "article": "das",
+   "german": "Bettgitter",
+   "english": "Bed rails",
+   "picture": "group-82",
+   "source": null
+  },
+  {
+   "id": 84,
+   "category": "mobility",
+   "article": "die",
+   "german": "Fußbank",
+   "english": "Footstool",
+   "picture": "https://commons.wikimedia.org/wiki/File:Hocker_(fcm).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hocker_(fcm).jpg"
+  },
+  {
+   "id": 85,
+   "category": "mobility",
+   "article": "der",
+   "german": "Transfergurt",
+   "english": "Transfer belt",
+   "picture": "https://commons.wikimedia.org/wiki/File:Ceinture_de_marche.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ceinture_de_marche.jpg"
+  },
+  {
+   "id": 86,
+   "category": "furniture",
+   "article": "das",
+   "german": "Pflegebett",
+   "english": "Hospital bed",
+   "picture": "group-82",
+   "source": "https://commons.wikimedia.org/wiki/File:Hospital_Bed_2011.JPG"
+  },
+  {
+   "id": 87,
+   "category": "furniture",
+   "article": "der",
+   "german": "Nachttisch",
+   "english": "Bedside table",
+   "picture": "https://commons.wikimedia.org/wiki/File:Nightstand_(49875913303).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Nightstand_(49875913303).jpg"
+  },
+  {
+   "id": 88,
+   "category": "furniture",
+   "article": "der",
+   "german": "Beistelltisch",
+   "english": "Overbed table",
+   "picture": "a8844bbfacef023d",
+   "source": null
+  },
+  {
+   "id": 89,
+   "category": "furniture",
+   "article": "der",
+   "german": "Patientenstuhl",
+   "english": "Patient chair",
+   "picture": "https://commons.wikimedia.org/wiki/File:Black_Recliner.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Black_Recliner.jpg"
+  },
+  {
+   "id": 90,
+   "category": "furniture",
+   "article": "der",
+   "german": "Duschstuhl",
+   "english": "Shower chair",
+   "picture": "https://commons.wikimedia.org/wiki/File:Transfer_bench.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Transfer_bench.jpg"
+  },
+  {
+   "id": 91,
+   "category": "furniture",
+   "article": "der",
+   "german": "Toilettenstuhl",
+   "english": "Commode chair",
+   "picture": "https://commons.wikimedia.org/wiki/File:Toilet_chair.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Toilet_chair.jpg"
+  },
+  {
+   "id": 92,
+   "category": "furniture",
+   "article": "die",
+   "german": "Toilettensitzerhöhung",
+   "english": "Raised toilet seat",
+   "picture": "4eff75ea4496facb",
+   "source": null
+  },
+  {
+   "id": 93,
+   "category": "furniture",
+   "article": "die",
+   "german": "Bettpfanne",
+   "english": "Bedpan",
+   "picture": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Bedpans.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Different_Types_of_Bedpans.png"
+  },
+  {
+   "id": 94,
+   "category": "furniture",
+   "article": "die",
+   "german": "Klingel",
+   "english": "Nurse call bell",
+   "picture": "https://commons.wikimedia.org/wiki/File:Tuerklingel.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tuerklingel.jpg"
+  },
+  {
+   "id": 95,
+   "category": "furniture",
+   "article": "die",
+   "german": "Nachttischlampe",
+   "english": "Bedside lamp",
+   "picture": "https://commons.wikimedia.org/wiki/File:Grasshopper-floor-lamp-01.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Grasshopper-floor-lamp-01.jpg"
+  },
+  {
+   "id": 96,
+   "category": "furniture",
+   "article": "der",
+   "german": "Wäschekorb",
+   "english": "Laundry basket",
+   "picture": "https://commons.wikimedia.org/wiki/File:Wasmand.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Wasmand.jpg"
+  },
+  {
+   "id": 97,
+   "category": "furniture",
+   "article": "der",
+   "german": "Abfalleimer",
+   "english": "Waste bin",
+   "picture": "https://commons.wikimedia.org/wiki/File:Waste_container_in_Japan.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Waste_container_in_Japan.jpg"
+  },
+  {
+   "id": 98,
+   "category": "furniture",
+   "article": "der",
+   "german": "Wäschewagen",
+   "english": "Laundry trolley",
+   "picture": "bc1f59d794cf3d51",
+   "source": null
+  },
+  {
+   "id": 99,
+   "category": "furniture",
+   "article": "der",
+   "german": "Sichtschutz",
+   "english": "Privacy screen",
+   "picture": "https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Chinesischer_Paravent.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Hofmobiliendepot_-_Chinesischer_Paravent.jpg"
+  },
+  {
+   "id": 100,
+   "category": "furniture",
+   "article": "die",
+   "german": "Untersuchungsliege",
+   "english": "Examination couch",
+   "picture": "https://commons.wikimedia.org/wiki/File:A_typical_examination_room_and_exam_table_in_a_doctor's_office._03.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:A_typical_examination_room_and_exam_table_in_a_doctor's_office._03.jpg"
+  },
+  {
+   "id": 101,
+   "category": "examination",
+   "article": "die",
+   "german": "Verbandsschere",
+   "english": "Bandage scissors",
+   "picture": "https://commons.wikimedia.org/wiki/File:Bandage_Scissors.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Bandage_Scissors.JPG"
+  },
+  {
+   "id": 102,
+   "category": "examination",
+   "article": "die",
+   "german": "Fieberkurve",
+   "english": "Temperature chart",
+   "picture": "beb50248208de625",
+   "source": null
+  },
+  {
+   "id": 103,
+   "category": "examination",
+   "article": "die",
+   "german": "Krankenakte",
+   "english": "Medical record",
+   "picture": "group-103",
+   "source": null
+  },
+  {
+   "id": 104,
+   "category": "examination",
+   "article": "der",
+   "german": "Dokumentationsbogen",
+   "english": "Documentation sheet",
+   "picture": "group-103",
+   "source": null
+  },
+  {
+   "id": 105,
+   "category": "examination",
+   "article": "der",
+   "german": "Stauschlauch",
+   "english": "Tourniquet",
+   "picture": "https://commons.wikimedia.org/wiki/File:US_Army_soldier_demonstrates_the_proper_way_to_use_a_combat_action_tourniquet%2C_Nov._6%2C_2008_(081106-D-1852B-012).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Army_soldier_demonstrates_the_proper_way_to_use_a_combat_action_tourniquet%2C_Nov._6%2C_2008_(081106-D-1852B-012).jpg"
+  },
+  {
+   "id": 106,
+   "category": "examination",
+   "article": "plural",
+   "german": "Blutentnahmeröhrchen",
+   "english": "Blood collection tubes",
+   "picture": "group-106",
+   "source": "https://commons.wikimedia.org/wiki/File:Vacutainerrainbow_small.jpg"
+  },
+  {
+   "id": 107,
+   "category": "examination",
+   "article": "die",
+   "german": "Blutkulturflasche",
+   "english": "Blood culture bottle",
+   "picture": "95e41f1cd02a80fe",
+   "source": null
+  },
+  {
+   "id": 108,
+   "category": "examination",
+   "article": "die",
+   "german": "Venenverweilkanüle",
+   "english": "Peripheral IV cannula",
+   "picture": "https://commons.wikimedia.org/wiki/File:Braunuele.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Braunuele.jpg"
+  },
+  {
+   "id": 109,
+   "category": "examination",
+   "article": "der",
+   "german": "Dreiwegehahn",
+   "english": "Three-way stopcock",
+   "picture": "https://commons.wikimedia.org/wiki/File:Dreiwegehahn_(fcm).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Dreiwegehahn_(fcm).jpg"
+  },
+  {
+   "id": 110,
+   "category": "examination",
+   "article": "die",
+   "german": "Infusionsspritze",
+   "english": "Infusion syringe",
+   "picture": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg"
+  },
+  {
+   "id": 111,
+   "category": "examination",
+   "article": "der",
+   "german": "Verband",
+   "english": "Dressing / Bandage",
+   "picture": "https://commons.wikimedia.org/wiki/File:Gauze_bandage.png",
+   "source": "https://commons.wikimedia.org/wiki/File:Gauze_bandage.png"
+  },
+  {
+   "id": 112,
+   "category": "examination",
+   "article": "die",
+   "german": "Wundauflage",
+   "english": "Wound dressing pad",
+   "picture": "https://commons.wikimedia.org/wiki/File:Wundauflagen_diverse.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Wundauflagen_diverse.JPG"
+  },
+  {
+   "id": 113,
+   "category": "examination",
+   "article": "die",
+   "german": "elastische Binde",
+   "english": "Elastic bandage",
+   "picture": "https://commons.wikimedia.org/wiki/File:2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:2023_Opaski_Hartmann_P%C3%BCtterbinde.jpg"
+  },
+  {
+   "id": 114,
+   "category": "examination",
+   "article": "das",
+   "german": "Verbandpäckchen",
+   "english": "First aid dressing",
+   "picture": "https://commons.wikimedia.org/wiki/File:Verbandp%C3%A4ckchen_mittel.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Verbandp%C3%A4ckchen_mittel.jpg"
+  },
+  {
+   "id": 115,
+   "category": "examination",
+   "article": "das",
+   "german": "Wunddesinfektionsmittel",
+   "english": "Wound antiseptic",
+   "picture": "https://commons.wikimedia.org/wiki/File:Peroxid_vod%C3%ADku.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Peroxid_vod%C3%ADku.jpg"
+  },
+  {
+   "id": 116,
+   "category": "care",
+   "article": "der",
+   "german": "Einmalrasierer",
+   "english": "Disposable razor",
+   "picture": "https://commons.wikimedia.org/wiki/File:Quattro_Titanium_Energy.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Quattro_Titanium_Energy.jpg"
+  },
+  {
+   "id": 117,
+   "category": "care",
+   "article": "plural",
+   "german": "Mundpflegestäbchen",
+   "english": "Oral care swabs",
+   "picture": "1a9602d92c3aae88",
+   "source": null
+  },
+  {
+   "id": 118,
+   "category": "care",
+   "article": "die",
+   "german": "Nierenschale aus Kunststoff",
+   "english": "Plastic kidney dish",
+   "picture": "https://commons.wikimedia.org/wiki/File:2008-04_Nierenschalen.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:2008-04_Nierenschalen.jpg"
+  },
+  {
+   "id": 119,
+   "category": "care",
+   "article": "der",
+   "german": "Speibeutel",
+   "english": "Vomit bag",
+   "picture": "https://commons.wikimedia.org/wiki/File:Thai_and_LH_airsickness_bags.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Thai_and_LH_airsickness_bags.jpg"
+  },
+  {
+   "id": 120,
+   "category": "care",
+   "article": "der",
+   "german": "Einmalwaschhandschuh",
+   "english": "Disposable wash mitt",
+   "picture": "8f866fe5ff8e9379",
+   "source": null
+  },
+  {
+   "id": 121,
+   "category": "care",
+   "article": "der",
+   "german": "Bettschutz",
+   "english": "Bed protection pad",
+   "picture": "group-1",
+   "source": null
+  },
+  {
+   "id": 122,
+   "category": "care",
+   "article": "die",
+   "german": "Inkontinenzeinlage",
+   "english": "Incontinence pad",
+   "picture": "94e5e3a4b80bfdf7",
+   "source": null
+  },
+  {
+   "id": 123,
+   "category": "care",
+   "article": "die",
+   "german": "Inkontinenzhose",
+   "english": "Incontinence pants",
+   "picture": "https://commons.wikimedia.org/wiki/File:Disposablediaper.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Disposablediaper.JPG"
+  },
+  {
+   "id": 124,
+   "category": "care",
+   "article": "die",
+   "german": "Netzhose",
+   "english": "Mesh fixation pants",
+   "picture": "fe768fdf5ceb2db8",
+   "source": null
+  },
+  {
+   "id": 125,
+   "category": "care",
+   "article": "die",
+   "german": "Bettschutzunterlage",
+   "english": "Disposable underpad",
+   "picture": "group-1",
+   "source": null
+  },
+  {
+   "id": 126,
+   "category": "care",
+   "article": "plural",
+   "german": "Kompressionsstrümpfe",
+   "english": "Compression stockings",
+   "picture": "https://commons.wikimedia.org/wiki/File:Kompressionstruempfe.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Kompressionstruempfe.JPG"
+  },
+  {
+   "id": 127,
+   "category": "care",
+   "article": "plural",
+   "german": "Antirutschsocken",
+   "english": "Non-slip socks",
+   "picture": "https://commons.wikimedia.org/wiki/File:Slippers.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Slippers.jpg"
+  },
+  {
+   "id": 128,
+   "category": "care",
+   "article": "das",
+   "german": "Lagerungskissen",
+   "english": "Positioning pillow",
+   "picture": "6c9f93e7ba3b94c1",
+   "source": null
+  },
+  {
+   "id": 129,
+   "category": "care",
+   "article": "das",
+   "german": "Fersenfreilagerungskissen",
+   "english": "Heel offloading pillow",
+   "picture": "582b6f6c29682d90",
+   "source": null
+  },
+  {
+   "id": 130,
+   "category": "care",
+   "article": "das",
+   "german": "Seitenschläferkissen",
+   "english": "Side-sleeping pillow",
+   "picture": "group-26",
+   "source": "https://commons.wikimedia.org/wiki/File:Pillows_on_a_hotel_bed.jpg"
+  },
+  {
+   "id": 131,
+   "category": "devices",
+   "article": "das",
+   "german": "Ohrthermometer",
+   "english": "Ear thermometer",
+   "picture": "https://commons.wikimedia.org/wiki/File:Fieberthermometer_infrarotmessung_am_tommelfell.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Fieberthermometer_infrarotmessung_am_tommelfell.jpg"
+  },
+  {
+   "id": 132,
+   "category": "devices",
+   "article": "das",
+   "german": "Stirnthermometer",
+   "english": "Forehead thermometer",
+   "picture": "https://commons.wikimedia.org/wiki/File:1024_Pyrometer-8445.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:1024_Pyrometer-8445.jpg"
+  },
+  {
+   "id": 133,
+   "category": "devices",
+   "article": "plural",
+   "german": "Stethoskop-Ersatzoliven",
+   "english": "Stethoscope replacement ear tips",
+   "picture": "4a9aabe251545428",
+   "source": null
+  },
+  {
+   "id": 134,
+   "category": "devices",
+   "article": "das",
+   "german": "Otoskop",
+   "english": "Otoscope",
+   "picture": "https://commons.wikimedia.org/wiki/File:Ototskop_mit_Ohrtrichtern.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ototskop_mit_Ohrtrichtern.jpg"
+  },
+  {
+   "id": 135,
+   "category": "devices",
+   "article": "die",
+   "german": "Pupillenleuchte",
+   "english": "Penlight",
+   "picture": "https://commons.wikimedia.org/wiki/File:LED_Flashlights.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:LED_Flashlights.jpg"
+  },
+  {
+   "id": 136,
+   "category": "devices",
+   "article": "der",
+   "german": "Reflexhammer",
+   "english": "Reflex hammer",
+   "picture": "https://commons.wikimedia.org/wiki/File:Percussionshammer.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Percussionshammer.jpg"
+  },
+  {
+   "id": 137,
+   "category": "devices",
+   "article": "plural",
+   "german": "EKG-Elektroden",
+   "english": "ECG electrodes",
+   "picture": "9a489934a66c383a",
+   "source": null
+  },
+  {
+   "id": 138,
+   "category": "devices",
+   "article": "das",
+   "german": "Elektrodengel",
+   "english": "Electrode gel",
+   "picture": "5f3e243e8f9504fd",
+   "source": null
+  },
+  {
+   "id": 139,
+   "category": "devices",
+   "article": "der",
+   "german": "Defibrillator",
+   "english": "Defibrillator",
+   "picture": "https://commons.wikimedia.org/wiki/File:Defibrillator_Monitor.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Defibrillator_Monitor.jpg"
+  },
+  {
+   "id": 140,
+   "category": "devices",
+   "article": "der",
+   "german": "Beatmungsbeutel",
+   "english": "Resuscitation bag",
+   "picture": "https://commons.wikimedia.org/wiki/File:Bag_valve_mask.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Bag_valve_mask.jpg"
+  },
+  {
+   "id": 141,
+   "category": "devices",
+   "article": "die",
+   "german": "Sauerstoffflasche",
+   "english": "Oxygen cylinder",
+   "picture": "https://commons.wikimedia.org/wiki/File:10ltr_oxygen_cylinder.png",
+   "source": "https://commons.wikimedia.org/wiki/File:10ltr_oxygen_cylinder.png"
+  },
+  {
+   "id": 142,
+   "category": "devices",
+   "article": "der",
+   "german": "Sauerstoffkonzentrator",
+   "english": "Oxygen concentrator",
+   "picture": "https://commons.wikimedia.org/wiki/File:Invacare_Perfecto_2_Oxygen_Concentrator.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Invacare_Perfecto_2_Oxygen_Concentrator.JPG"
+  },
+  {
+   "id": 143,
+   "category": "devices",
+   "article": "der",
+   "german": "Vernebler",
+   "english": "Nebulizer",
+   "picture": "https://commons.wikimedia.org/wiki/File:Nebulizerpipe.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Nebulizerpipe.JPG"
+  },
+  {
+   "id": 144,
+   "category": "devices",
+   "article": "die",
+   "german": "Inhalationsmaske",
+   "english": "Inhalation mask",
+   "picture": "group-51",
+   "source": "https://commons.wikimedia.org/wiki/File:Simple_face_mask.jpg"
+  },
+  {
+   "id": 145,
+   "category": "devices",
+   "article": "der",
+   "german": "Absaugkatheter",
+   "english": "Suction catheter",
+   "picture": "https://commons.wikimedia.org/wiki/File:Yankauer_Suction_Tip.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Yankauer_Suction_Tip.jpg"
+  },
+  {
+   "id": 146,
+   "category": "medication",
+   "article": "die",
+   "german": "Medikamentenschale",
+   "english": "Medication tray",
+   "picture": "87bfcf874d537be5",
+   "source": null
+  },
+  {
+   "id": 147,
+   "category": "medication",
+   "article": "der",
+   "german": "Tablettenteiler",
+   "english": "Pill splitter",
+   "picture": "https://commons.wikimedia.org/wiki/File:Pill_splitter_2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Pill_splitter_2.jpg"
+  },
+  {
+   "id": 148,
+   "category": "medication",
+   "article": "der",
+   "german": "Tablettenmörser",
+   "english": "Pill crusher",
+   "picture": "36f51a4514b6dbfe",
+   "source": null
+  },
+  {
+   "id": 149,
+   "category": "medication",
+   "article": "der",
+   "german": "Medikamentendispenser",
+   "english": "Medication dispenser",
+   "picture": "https://commons.wikimedia.org/wiki/File:Pillenbox.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Pillenbox.jpg"
+  },
+  {
+   "id": 150,
+   "category": "medication",
+   "article": "die",
+   "german": "Tropfflasche",
+   "english": "Dropper bottle",
+   "picture": "https://commons.wikimedia.org/wiki/File:Tropfflaschen.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Tropfflaschen.JPG"
+  },
+  {
+   "id": 151,
+   "category": "medication",
+   "article": "die",
+   "german": "Dosierspritze",
+   "english": "Dosing syringe",
+   "picture": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Syringe2.jpg"
+  },
+  {
+   "id": 152,
+   "category": "medication",
+   "article": "der",
+   "german": "Salbenspatel",
+   "english": "Ointment spatula",
+   "picture": "9b9ff21a8a4506bb",
+   "source": null
+  },
+  {
+   "id": 153,
+   "category": "medication",
+   "article": "die",
+   "german": "Medikamentenampulle",
+   "english": "Medicine ampoule",
+   "picture": "https://commons.wikimedia.org/wiki/File:Ampoule_pharmaceutique.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Ampoule_pharmaceutique.JPG"
+  },
+  {
+   "id": 154,
+   "category": "medication",
+   "article": "der",
+   "german": "Infusionsbeutel",
+   "english": "IV fluid bag",
+   "picture": "a57994e6fdcdde36",
+   "source": null
+  },
+  {
+   "id": 155,
+   "category": "medication",
+   "article": "der",
+   "german": "Infusionsfilter",
+   "english": "Infusion filter",
+   "picture": "465bfb919f065787",
+   "source": null
+  },
+  {
+   "id": 156,
+   "category": "medication",
+   "article": "der",
+   "german": "Verlängerungsschlauch",
+   "english": "Extension tubing",
+   "picture": "77c779d778b43460",
+   "source": null
+  },
+  {
+   "id": 157,
+   "category": "medication",
+   "article": "die",
+   "german": "Infusionsklemme",
+   "english": "IV line clamp",
+   "picture": "b99a305ad0527793",
+   "source": null
+  },
+  {
+   "id": 158,
+   "category": "medication",
+   "article": "der",
+   "german": "Infusionsadapter",
+   "english": "Infusion adapter",
+   "picture": "6af6021998b3ef1c",
+   "source": null
+  },
+  {
+   "id": 159,
+   "category": "medication",
+   "article": "der",
+   "german": "Alkoholtupfer",
+   "english": "Alcohol swab",
+   "picture": "f47a91e604a19ef1",
+   "source": null
+  },
+  {
+   "id": 160,
+   "category": "medication",
+   "article": "das",
+   "german": "Hautdesinfektionsmittel",
+   "english": "Skin antiseptic",
+   "picture": "https://commons.wikimedia.org/wiki/File:Peroxid_vod%C3%ADku.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Peroxid_vod%C3%ADku.jpg"
+  },
+  {
+   "id": 161,
+   "category": "wounds",
+   "article": "die",
+   "german": "sterile Kompresse",
+   "english": "Sterile gauze pad",
+   "picture": "group-11",
+   "source": "https://commons.wikimedia.org/wiki/File:Kohle-Saugkompresse.JPG"
+  },
+  {
+   "id": 162,
+   "category": "wounds",
+   "article": "die",
+   "german": "Vlieskompresse",
+   "english": "Non-woven swab",
+   "picture": "group-11",
+   "source": null
+  },
+  {
+   "id": 163,
+   "category": "wounds",
+   "article": "die",
+   "german": "Wundgaze",
+   "english": "Wound gauze",
+   "picture": "ba4df87cfd1e2fe1",
+   "source": null
+  },
+  {
+   "id": 164,
+   "category": "wounds",
+   "article": "das",
+   "german": "Wundspray",
+   "english": "Wound spray",
+   "picture": "5983c3caf895d727",
+   "source": null
+  },
+  {
+   "id": 165,
+   "category": "wounds",
+   "article": "das",
+   "german": "Wundgel",
+   "english": "Wound gel",
+   "picture": "151b500b62ae4590",
+   "source": null
+  },
+  {
+   "id": 166,
+   "category": "wounds",
+   "article": "der",
+   "german": "Hydrokolloidverband",
+   "english": "Hydrocolloid dressing",
+   "picture": "https://commons.wikimedia.org/wiki/File:Hydrokolloid.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Hydrokolloid.JPG"
+  },
+  {
+   "id": 167,
+   "category": "wounds",
+   "article": "der",
+   "german": "Schaumverband",
+   "english": "Foam dressing",
+   "picture": "1dea0b2ca5693fa1",
+   "source": null
+  },
+  {
+   "id": 168,
+   "category": "wounds",
+   "article": "der",
+   "german": "Folienverband",
+   "english": "Film dressing",
+   "picture": "8fc277f3a7385bce",
+   "source": null
+  },
+  {
+   "id": 169,
+   "category": "wounds",
+   "article": "die",
+   "german": "Fixierbinde",
+   "english": "Retention bandage",
+   "picture": "b5f849d4d3b59356",
+   "source": null
+  },
+  {
+   "id": 170,
+   "category": "wounds",
+   "article": "der",
+   "german": "Netzverband",
+   "english": "Tubular net bandage",
+   "picture": "0a7d176471140cee",
+   "source": null
+  },
+  {
+   "id": 171,
+   "category": "wounds",
+   "article": "der",
+   "german": "Druckverband",
+   "english": "Pressure dressing",
+   "picture": "13fa64edc587c29d",
+   "source": null
+  },
+  {
+   "id": 172,
+   "category": "wounds",
+   "article": "das",
+   "german": "Wundpflaster",
+   "english": "Wound plaster",
+   "picture": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Sparadrap_2.jpg"
+  },
+  {
+   "id": 173,
+   "category": "wounds",
+   "article": "das",
+   "german": "Nahtmaterial",
+   "english": "Suture material",
+   "picture": "https://commons.wikimedia.org/wiki/File:Atraumatisches_Nahtmaterial_17.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Atraumatisches_Nahtmaterial_17.JPG"
+  },
+  {
+   "id": 174,
+   "category": "wounds",
+   "article": "der",
+   "german": "Hautklammerentferner",
+   "english": "Skin staple remover",
+   "picture": "81ca0815d6e83b57",
+   "source": null
+  },
+  {
+   "id": 175,
+   "category": "wounds",
+   "article": "der",
+   "german": "Fadenzieher",
+   "english": "Suture removal instrument",
+   "picture": "da2a0c84f35a8e9e",
+   "source": null
+  },
+  {
+   "id": 176,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Händedesinfektionsspender",
+   "english": "Hand sanitizer dispenser",
+   "picture": "https://commons.wikimedia.org/wiki/File:COVID-19_au_B%C3%A9nin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:COVID-19_au_B%C3%A9nin_flacons_de_gel_hydroalcoolique_sur_une_table1.jpg"
+  },
+  {
+   "id": 177,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Seifenspender",
+   "english": "Soap dispenser",
+   "picture": "https://commons.wikimedia.org/wiki/File:Soap_dispenser_2017_C1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Soap_dispenser_2017_C1.jpg"
+  },
+  {
+   "id": 178,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Papierhandtuchspender",
+   "english": "Paper towel dispenser",
+   "picture": "https://commons.wikimedia.org/wiki/File:Wave_hand_and_tear.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Wave_hand_and_tear.jpg"
+  },
+  {
+   "id": 179,
+   "category": "hygiene",
+   "article": "das",
+   "german": "Einmalhandtuch",
+   "english": "Disposable hand towel",
+   "picture": "https://commons.wikimedia.org/wiki/File:Paper_towel.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Paper_towel.jpg"
+  },
+  {
+   "id": 180,
+   "category": "hygiene",
+   "article": "die",
+   "german": "Schutzbrille",
+   "english": "Protective goggles",
+   "picture": "2d2268e163619969",
+   "source": null
+  },
+  {
+   "id": 181,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Gesichtsschutzschild",
+   "english": "Face shield",
+   "picture": "945f77066df994f7",
+   "source": null
+  },
+  {
+   "id": 182,
+   "category": "hygiene",
+   "article": "die",
+   "german": "Haube",
+   "english": "Disposable cap",
+   "picture": "3b2ff0a700aacf8e",
+   "source": null
+  },
+  {
+   "id": 183,
+   "category": "hygiene",
+   "article": "plural",
+   "german": "Überschuhe",
+   "english": "Shoe covers",
+   "picture": "https://commons.wikimedia.org/wiki/File:Latex_Gummi_%C3%9Cberschuhe.jpeg",
+   "source": "https://commons.wikimedia.org/wiki/File:Latex_Gummi_%C3%9Cberschuhe.jpeg"
+  },
+  {
+   "id": 184,
+   "category": "hygiene",
+   "article": "die",
+   "german": "Schutzschürze",
+   "english": "Protective apron",
+   "picture": "https://commons.wikimedia.org/wiki/File:Preparing_the_Cake_(5285262061).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Preparing_the_Cake_(5285262061).jpg"
+  },
+  {
+   "id": 185,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Isolierkittel",
+   "english": "Isolation gown",
+   "picture": "group-18",
+   "source": null
+  },
+  {
+   "id": 186,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Wäschesack",
+   "english": "Laundry bag",
+   "picture": "082d80369b27ef4a",
+   "source": null
+  },
+  {
+   "id": 187,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Müllsack",
+   "english": "Garbage bag",
+   "picture": "https://commons.wikimedia.org/wiki/File:Trash_bin_in_Paris.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Trash_bin_in_Paris.jpg"
+  },
+  {
+   "id": 188,
+   "category": "hygiene",
+   "article": "der",
+   "german": "Infektionsabfallbehälter",
+   "english": "Infectious waste container",
+   "picture": "6b9df9d92e953070",
+   "source": null
+  },
+  {
+   "id": 189,
+   "category": "hygiene",
+   "article": "die",
+   "german": "Desinfektionswanne",
+   "english": "Disinfection tray",
+   "picture": "a777212f280005e1",
+   "source": null
+  },
+  {
+   "id": 190,
+   "category": "hygiene",
+   "article": "das",
+   "german": "Flächendesinfektionsmittel",
+   "english": "Surface disinfectant",
+   "picture": "https://commons.wikimedia.org/wiki/File:Disinfection_with_mop.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Disinfection_with_mop.jpg"
+  },
+  {
+   "id": 191,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Urinprobenröhrchen",
+   "english": "Urine specimen tube",
+   "picture": "group-24",
+   "source": "https://commons.wikimedia.org/wiki/File:Urine_sample_for_Culture_and_Sensitivity.jpg"
+  },
+  {
+   "id": 192,
+   "category": "laboratory",
+   "article": "der",
+   "german": "Stuhlprobenbehälter",
+   "english": "Stool specimen container",
+   "picture": "group-24",
+   "source": null
+  },
+  {
+   "id": 193,
+   "category": "laboratory",
+   "article": "der",
+   "german": "Sputumbecher",
+   "english": "Sputum collection cup",
+   "picture": "group-24",
+   "source": null
+  },
+  {
+   "id": 194,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Probenröhrchen",
+   "english": "Specimen tube",
+   "picture": "group-106",
+   "source": null
+  },
+  {
+   "id": 195,
+   "category": "laboratory",
+   "article": "der",
+   "german": "Probenbehälter",
+   "english": "Specimen container",
+   "picture": "group-24",
+   "source": null
+  },
+  {
+   "id": 196,
+   "category": "laboratory",
+   "article": "der",
+   "german": "Objektträger",
+   "english": "Microscope slide",
+   "picture": "https://commons.wikimedia.org/wiki/File:MicroscopeSlides.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:MicroscopeSlides.jpg"
+  },
+  {
+   "id": 197,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Reagenzglas",
+   "english": "Test tube",
+   "picture": "group-106",
+   "source": "https://commons.wikimedia.org/wiki/File:Two_small_test_tubes_held_in_spring_clamps.jpg"
+  },
+  {
+   "id": 198,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Mikroskop",
+   "english": "Microscope",
+   "picture": "https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_(cropped).jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_(cropped).jpg"
+  },
+  {
+   "id": 199,
+   "category": "laboratory",
+   "article": "der",
+   "german": "Laborständer",
+   "english": "Test tube rack",
+   "picture": "https://commons.wikimedia.org/wiki/File:Metal_tube_rack-laboratory_2.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Metal_tube_rack-laboratory_2.jpg"
+  },
+  {
+   "id": 200,
+   "category": "laboratory",
+   "article": "plural",
+   "german": "Urinteststreifen",
+   "english": "Urine test strips",
+   "picture": "https://commons.wikimedia.org/wiki/File:Chemstrip1.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Chemstrip1.jpg"
+  },
+  {
+   "id": 201,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Blutsenkungsröhrchen",
+   "english": "ESR tube",
+   "picture": "https://commons.wikimedia.org/wiki/File:StaRRsed_pipet_array.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:StaRRsed_pipet_array.jpg"
+  },
+  {
+   "id": 202,
+   "category": "laboratory",
+   "article": "das",
+   "german": "Kapillarröhrchen",
+   "english": "Capillary tube",
+   "picture": "9b095222c7f110fd",
+   "source": null
+  },
+  {
+   "id": 203,
+   "category": "laboratory",
+   "article": "die",
+   "german": "Laborpipette",
+   "english": "Laboratory pipette",
+   "picture": "https://commons.wikimedia.org/wiki/File:Pipette_gallery.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Pipette_gallery.jpg"
+  },
+  {
+   "id": 204,
+   "category": "laboratory",
+   "article": "die",
+   "german": "Zentrifuge",
+   "english": "Centrifuge",
+   "picture": "https://commons.wikimedia.org/wiki/File:Tabletop_centrifuge.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Tabletop_centrifuge.jpg"
+  },
+  {
+   "id": 205,
+   "category": "laboratory",
+   "article": "die",
+   "german": "Kühlbox für Proben",
+   "english": "Specimen transport cooler",
+   "picture": "c3a14a53fc660be5",
+   "source": null
+  },
+  {
+   "id": 206,
+   "category": "ward",
+   "article": "der",
+   "german": "Visitenwagen",
+   "english": "Ward round trolley",
+   "picture": "group-69",
+   "source": null
+  },
+  {
+   "id": 207,
+   "category": "ward",
+   "article": "der",
+   "german": "Wundwagen",
+   "english": "Wound care trolley",
+   "picture": "group-69",
+   "source": null
+  },
+  {
+   "id": 208,
+   "category": "ward",
+   "article": "der",
+   "german": "Verbandswagen",
+   "english": "Dressing trolley",
+   "picture": "group-69",
+   "source": null
+  },
+  {
+   "id": 209,
+   "category": "ward",
+   "article": "die",
+   "german": "Untersuchungslampe",
+   "english": "Examination lamp",
+   "picture": "e4b45c1e3814e8a8",
+   "source": null
+  },
+  {
+   "id": 210,
+   "category": "ward",
+   "article": "die",
+   "german": "Infusionspumpe",
+   "english": "Infusion pump",
+   "picture": "https://commons.wikimedia.org/wiki/File:Infusionspumpe.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Infusionspumpe.JPG"
+  },
+  {
+   "id": 211,
+   "category": "ward",
+   "article": "der",
+   "german": "Perfusor",
+   "english": "Syringe pump",
+   "picture": "https://commons.wikimedia.org/wiki/File:Syringe_pump.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Syringe_pump.jpg"
+  },
+  {
+   "id": 212,
+   "category": "ward",
+   "article": "der",
+   "german": "Monitor",
+   "english": "Patient monitor",
+   "picture": "group-50",
+   "source": "https://commons.wikimedia.org/wiki/File:Monitor_(medical).jpg"
+  },
+  {
+   "id": 213,
+   "category": "ward",
+   "article": "der",
+   "german": "EKG-Monitor",
+   "english": "ECG monitor",
+   "picture": "group-50",
+   "source": null
+  },
+  {
+   "id": 214,
+   "category": "ward",
+   "article": "die",
+   "german": "Transportliege",
+   "english": "Patient transport stretcher",
+   "picture": "https://commons.wikimedia.org/wiki/File:MS1_on_stretcher.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:MS1_on_stretcher.jpg"
+  },
+  {
+   "id": 215,
+   "category": "ward",
+   "article": "der",
+   "german": "Untersuchungshocker",
+   "english": "Examination stool",
+   "picture": "https://commons.wikimedia.org/wiki/File:TabouretAFDB.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:TabouretAFDB.jpg"
+  },
+  {
+   "id": 216,
+   "category": "ward",
+   "article": "der",
+   "german": "Fußtritt",
+   "english": "Step stool",
+   "picture": "https://commons.wikimedia.org/wiki/File:ESCABEL_-_panoramio.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:ESCABEL_-_panoramio.jpg"
+  },
+  {
+   "id": 217,
+   "category": "ward",
+   "article": "die",
+   "german": "Wandschiene",
+   "english": "Wall rail",
+   "picture": "7f7cb1b0dc3334d6",
+   "source": null
+  },
+  {
+   "id": 218,
+   "category": "ward",
+   "article": "die",
+   "german": "Patientenakte",
+   "english": "Patient file",
+   "picture": "group-103",
+   "source": null
+  },
+  {
+   "id": 219,
+   "category": "ward",
+   "article": "das",
+   "german": "Klemmbrett",
+   "english": "Clipboard",
+   "picture": "https://commons.wikimedia.org/wiki/File:Wood-clipboard.jpg",
+   "source": "https://commons.wikimedia.org/wiki/File:Wood-clipboard.jpg"
+  },
+  {
+   "id": 220,
+   "category": "ward",
+   "article": "das",
+   "german": "Diensttelefon",
+   "english": "Ward telephone",
+   "picture": "https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG",
+   "source": "https://commons.wikimedia.org/wiki/File:Telefon_BW_2012-02-18_13-44-32.JPG"
+  }
+ ]
+}
